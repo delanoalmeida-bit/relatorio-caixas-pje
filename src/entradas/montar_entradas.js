@@ -29,11 +29,22 @@ export function digitoFinal(cnj, opcoes = {}) {
 
 const autuacao = proc => ((proc.raw && proc.raw.processo) || {}).autuadoEm || null;
 
-/** Assistente de juiz pela regra do dígito final (CONFIG.DIVISAO_ASSISTENTES). */
+const diaISO = dt => {
+  const x = dt instanceof Date ? dt : new Date(dt);
+  return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+};
+
+/**
+ * Assistente de juiz pela regra do dígito final (CONFIG.DIVISAO_ASSISTENTES). Regras com
+ * "desde"/"ate" (AAAA-MM-DD, inclusive) valem só no período; a data de referência é
+ * opcoes.data (padrão: hoje).
+ */
 export function assistentePeloDigito(cnj, divisao = [], opcoes = {}) {
   const d = digitoFinal(cnj, opcoes);
   if (d === null) return null;
-  const regra = divisao.find(r => (r.digitos || []).includes(d));
+  const hoje = diaISO(opcoes.data || new Date());
+  const regra = divisao.find(r => (r.digitos || []).includes(d)
+    && (!r.desde || hoje >= r.desde) && (!r.ate || hoje <= r.ate));
   return regra ? regra.nome : null;
 }
 
@@ -104,7 +115,7 @@ export function montarEntradas({ processos, naoLidos = [], meta }) {
       entradaNaTarefa: formatarData(p.entrada, true),
       origemNumeracao: (origemNumeracao(p.cnj, { autuadoEm: autuacao(p) }) || {}).origem || null,
       digitoFinal: digitoFinal(p.cnj, { autuadoEm: autuacao(p) }),
-      assistentePeloDigito: assistentePeloDigito(p.cnj, meta.divisao, { autuadoEm: autuacao(p) }),
+      assistentePeloDigito: assistentePeloDigito(p.cnj, meta.divisao, { autuadoEm: autuacao(p), data: meta.geradoEm || new Date() }),
       responsavelNoPJe: p.responsavel || null,
       poloAtivo: segredo ? SEGREDO : nomes(p.partes.ativos),
       poloPassivo: segredo ? SEGREDO : nomes(p.partes.passivos),
