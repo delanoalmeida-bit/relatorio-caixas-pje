@@ -38,12 +38,17 @@ test('janela de segunda-feira cobre sexta a domingo e exclui hoje', () => {
 
 test('dígito final e assistente', () => {
   assert.equal(digitoFinal('0017784-75.2024.5.16.0002'), 4);
-  assert.equal(assistentePeloDigito('0017784-75.2024.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Fábio Henrique');
-  assert.equal(assistentePeloDigito('0016165-13.2024.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Alexsandro');
+  assert.equal(assistentePeloDigito('0017784-75.2024.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Calebe');
+  assert.equal(assistentePeloDigito('0016165-13.2024.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Calebe');
+  assert.equal(assistentePeloDigito('0016167-13.2024.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Izabela');
+  assert.equal(assistentePeloDigito('0016163-13.2024.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Fábio Henrique');
+  assert.equal(assistentePeloDigito('0016160-93.2021.5.16.0002', CONFIG.DIVISAO_ASSISTENTES, { data: new Date(2026, 11, 10) }), 'Izabela');
+  assert.equal(assistentePeloDigito('0016160-93.2021.5.16.0002', CONFIG.DIVISAO_ASSISTENTES, { data: new Date(2026, 11, 11) }), 'Calebe');
+  assert.equal(assistentePeloDigito('0016160-93.2021.5.16.0002', CONFIG.DIVISAO_ASSISTENTES, { data: new Date(2027, 3, 11) }), null);
   assert.equal(digitoFinal('xyz'), null);
   assert.equal(digitoFinal('0132300-70.2008.5.16.0002'), 3);
   assert.equal(assistentePeloDigito('0132300-70.2008.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Fábio Henrique');
-  assert.equal(assistentePeloDigito('0156700-70.2010.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Alexsandro');
+  assert.equal(assistentePeloDigito('0156700-70.2010.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Izabela');
 });
 
 function item(i, entrada) {

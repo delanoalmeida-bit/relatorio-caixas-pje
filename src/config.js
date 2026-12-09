@@ -54,10 +54,17 @@ export const CONFIG = Object.freeze({
     { id: 16, nome: 'Minutar Despacho' }
   ],
 
-  // Divisão entre os assistentes de juiz pelo dígito final do número sequencial do CNJ
-  // (0017784-75.2024... → final 4). Alterar aqui quando a lotação mudar.
+  // Divisão entre os assistentes de juiz pelo dígito final (nativo do PJe: 7º algarismo do
+  // sequencial, 0017784-75.2024... → 4; físico: 5º algarismo, 0132300-70.2008... → 3).
+  // Desde nov/2026: Fábio Henrique (Dr. Saulo), Calebe (Dra. Márcia), Izabela (Dr. Sergei).
+  // O final 0 reveza a cada 4 meses: regras com "desde"/"ate" (AAAA-MM-DD, inclusive).
+  // Depois do último período do 0, o arquivo mostra "?" até alguém acrescentar o próximo.
+  // Alterar aqui quando a lotação mudar.
   DIVISAO_ASSISTENTES: [
-    { digitos: [0, 1, 2, 3, 4], nome: 'Fábio Henrique' },
-    { digitos: [5, 6, 7, 8, 9], nome: 'Alexsandro' }
+    { digitos: [1, 2, 3], nome: 'Fábio Henrique' },
+    { digitos: [4, 5, 6], nome: 'Calebe' },
+    { digitos: [7, 8, 9], nome: 'Izabela' },
+    { digitos: [0], nome: 'Izabela', ate: '2026-12-10' },
+    { digitos: [0], nome: 'Calebe', desde: '2026-12-11', ate: '2027-04-10' }
   ]
 });
