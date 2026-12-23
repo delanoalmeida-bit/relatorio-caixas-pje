@@ -56,12 +56,12 @@ export const CONFIG = Object.freeze({
 
   // Divisão entre os assistentes de juiz pelo dígito final do número sequencial do CNJ
   // (0017784-75.2024... → final 4). Alterar aqui quando a lotação mudar.
-  // Desde 17/12/2026 o final 0 é do Alexsandro (despachos e decisões; esta caixa
-  // não tem sentenças, cujo dígito 0 segue em rodízio entre os outros assistentes).
+  // O final 0 reveza a cada 4 meses: Calebe até 10/04/2027; Fábio Henrique de
+  // 11/04 a 10/08/2027; Izabela de 11/08 a 10/12/2027. Trocar o nome a cada virada.
   DIVISAO_ASSISTENTES: [
     { digitos: [1, 2, 3], nome: 'Fábio Henrique' },
     { digitos: [4, 5, 6], nome: 'Calebe' },
     { digitos: [7, 8, 9], nome: 'Izabela' },
-    { digitos: [0], nome: 'Alexsandro' }
+    { digitos: [0], nome: 'Calebe' }
   ]
 });

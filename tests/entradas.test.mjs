@@ -40,7 +40,7 @@ test('dígito final e assistente', () => {
   assert.equal(digitoFinal('0017784-75.2024.5.16.0002'), 4);
   assert.equal(assistentePeloDigito('0017784-75.2024.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Calebe');
   assert.equal(assistentePeloDigito('0016165-13.2024.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Calebe');
-  assert.equal(assistentePeloDigito('0016170-13.2024.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Alexsandro');
+  assert.equal(assistentePeloDigito('0016170-13.2024.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Calebe');
   assert.equal(assistentePeloDigito('0016171-13.2024.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Fábio Henrique');
   assert.equal(assistentePeloDigito('0016178-13.2024.5.16.0002', CONFIG.DIVISAO_ASSISTENTES), 'Izabela');
   assert.equal(digitoFinal('xyz'), null);
